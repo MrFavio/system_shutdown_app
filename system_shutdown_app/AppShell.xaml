@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="system_shutdown_app.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:system_shutdown_app"
+    Shell.FlyoutBehavior="Disabled"
+    Title="System Shutdown App"
+    Shell.TitleColor="#4682B4">
+
+    <ShellContent
+        Title="System Shutdown App"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

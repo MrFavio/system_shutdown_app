@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="system_shutdown_app.MainPage"
+             BackgroundColor="#121212">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="25">
+
+            <Label Text="🖥️ System Shutdown Scheduler"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Enter time and choose unit for shutdown"
+                   FontSize="16"
+                   TextColor="#CCCCCC"
+                   HorizontalOptions="Center" />
+
+            <Border Stroke="#1E1E1E"
+                    StrokeThickness="0"
+                    BackgroundColor="#1E1E1E"
+                    Padding="15"
+                    MaximumWidthRequest="750">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Time:" TextColor="#AAAAAA" FontSize="18" />
+                    <Entry x:Name="TimeInput"
+                           Placeholder="e.g. 20"
+                           Keyboard="Numeric"
+                           FontSize="18"
+                           TextColor="White"
+                           PlaceholderColor="#777"
+                           BackgroundColor="#2A2A2A"
+                           HeightRequest="45"
+                           HorizontalOptions="Fill" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="#1E1E1E"
+                    StrokeThickness="0"
+                    BackgroundColor="#1E1E1E"
+                    Padding="15"
+                    MaximumWidthRequest="750">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Choose time unit:" TextColor="#AAAAAA" FontSize="18" />
+                    <HorizontalStackLayout Spacing="30" HorizontalOptions="Center">
+                        <RadioButton x:Name="MinutesRadio"
+                                     Content="Minutes"
+                                     IsChecked="True"
+                                     GroupName="TimeUnit"
+                                     TextColor="White" />
+                        <RadioButton x:Name="HoursRadio"
+                                     Content="Hours"
+                                     GroupName="TimeUnit"
+                                     TextColor="White" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="🕒 Schedule Shutdown"
+                    Clicked="OnExecuteClicked"
+                    FontSize="18"
+                    CornerRadius="20"
+                    BackgroundColor="#0078D7"
+                    TextColor="White"
+                    HeightRequest="50"
+                    MaximumWidthRequest="750" />
+
+            <Button Text="❌ Cancel Shutdown"
+                    Clicked="OnCancelClicked"
+                    FontSize="18"
+                    CornerRadius="20"
+                    BackgroundColor="#E81123"
+                    TextColor="White"
+                    HeightRequest="50"
+                    MaximumWidthRequest="750"/>
+
+            <Border Stroke="#1E1E1E"
+                    StrokeThickness="0"
+                    BackgroundColor="#1E1E1E"
+                    Padding="15"
+                    MaximumWidthRequest="750">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="15" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Output:" TextColor="#AAAAAA" FontSize="18" />
+                    <Label x:Name="OutputEditor"
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontSize="20"
+                            TextColor="White"
+                            BackgroundColor="#2A2A2A"
+                            HeightRequest="80" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
